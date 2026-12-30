@@ -1,0 +1,15 @@
+
+const router = require('express').Router();
+
+const auth = require('../middleware/authMiddleware');
+const controller = require('../controllers/savingsGoalController');
+
+router.use(auth);
+
+router.get('/', controller.list);
+router.post('/', controller.create);
+router.put('/:id', controller.update);
+router.post('/:id/contributions', controller.addSavings);
+router.delete('/:id', controller.remove);
+
+module.exports = router;

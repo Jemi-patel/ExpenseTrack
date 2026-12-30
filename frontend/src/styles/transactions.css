@@ -1,0 +1,156 @@
+
+/*   TRANSACTION FILTER PANEL
+*/
+
+.active-filter {
+  border-color: #6c63ff;
+  background: #f7f6ff;
+  color: #6c63ff;
+}
+
+.transaction-filter-panel {
+  margin-bottom: 20px;
+  padding: 22px;
+  border: 1px solid #ececf2;
+  border-radius: 14px;
+  background: #fafaff;
+  animation: filterSlideIn 0.2s ease;
+}
+
+.filter-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.filter-panel-heading h4 {
+  margin: 0;
+  color: #292c40;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.filter-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #f0eff8;
+  color: #686b7c;
+  cursor: pointer;
+}
+
+.filter-close:hover {
+  background: #e7e5ff;
+  color: #6c63ff;
+}
+
+/* FILTER INPUT GRID */
+
+.transaction-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.transaction-filter-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #55556a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.transaction-filter-grid select,
+.transaction-filter-grid input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #e5e5ed;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #42445a;
+  font-family: inherit;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.transaction-filter-grid select:focus,
+.transaction-filter-grid input:focus {
+  border-color: #6c63ff;
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.08);
+}
+
+/* FILTER ACTIONS */
+
+.filter-panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.clear-filter-button {
+  padding: 10px 16px;
+  border: 1px solid #e5e5ed;
+  border-radius: 8px;
+  background: #fff;
+  color: #686b7c;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.clear-filter-button:hover {
+  background: #f3f2fa;
+  color: #6c63ff;
+}
+
+/* ANIMATION */
+
+@keyframes filterSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .transaction-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .transaction-filter-panel {
+    padding: 15px;
+  }
+
+  .transaction-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-panel-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .filter-panel-actions button {
+    width: 100%;
+  }
+}

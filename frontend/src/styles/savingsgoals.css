@@ -1,0 +1,970 @@
+
+/* =========================================
+   SAVINGS GOALS PAGE
+========================================= */
+
+.savings-page {
+  width: 100%;
+  box-sizing: border-box;
+  padding-bottom: 30px;
+}
+
+.savings-page .page-title-row {
+  margin-bottom: 27px;
+}
+
+.savings-page .page-title-row p {
+  margin-top: 7px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   SAVINGS HIGHLIGHT
+========================================= */
+
+.savings-highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  padding: 27px;
+  margin-bottom: 23px;
+  border: 1px solid #e9e6ff;
+  border-radius: 16px;
+  background: linear-gradient(
+    115deg,
+    #f1efff 0%,
+    #faf9ff 100%
+  );
+}
+
+.savings-highlight-icon {
+  width: 51px;
+  height: 51px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 15px;
+  background: #e5e1ff;
+  color: #635bdb;
+}
+
+.savings-highlight-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.savings-highlight-content > span {
+  display: block;
+  margin-bottom: 7px;
+  color: #7972b2;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+}
+
+.savings-highlight-content h2 {
+  margin: 0 0 7px;
+  color: #252538;
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.savings-highlight-content h2 small {
+  color: #9292a3;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.savings-highlight-content > p {
+  margin: 0 0 16px;
+  color: #7c8192;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.savings-overall-track {
+  width: min(100%, 450px);
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e2e0f5;
+}
+
+.savings-overall-track i {
+  display: block;
+  height: 100%;
+  border-radius: 20px;
+  background: #6c63ff;
+  transition: width 0.35s ease;
+}
+
+.savings-overall-percentage {
+  display: block;
+  margin-top: 9px;
+  color: #77749e;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+
+/* =========================================
+   SUMMARY CARDS
+========================================= */
+
+.savings-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.savings-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 18px 20px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.savings-summary-card span {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.savings-summary-card strong {
+  color: #172033;
+  font-size: 21px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.savings-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.savings-section-heading h3 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.savings-section-heading p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   GOAL GRID
+========================================= */
+
+.goal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
+}
+
+.goal-card {
+  position: relative;
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.goal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+
+/* =========================================
+   GOAL TOP
+========================================= */
+
+.goal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 19px;
+}
+
+.goal-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+.goal-card-actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.goal-date {
+  color: #9298a8;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.goal-menu-button {
+  width: 33px;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.goal-menu-button:hover {
+  background: #f1f0ff;
+  color: #635bdb;
+}
+
+
+/* =========================================
+   GOAL ACTION MENU
+========================================= */
+
+.goal-action-menu {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  z-index: 30;
+  width: 155px;
+  padding: 6px;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 25px rgba(15, 23, 42, 0.12);
+  animation: goalMenuIn 0.18s ease;
+}
+
+.goal-action-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #475569;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.goal-action-menu button:hover {
+  background: #f5f4ff;
+  color: #635bdb;
+}
+
+.goal-action-menu .goal-delete-menu-item {
+  color: #dc5252;
+}
+
+.goal-action-menu .goal-delete-menu-item:hover {
+  background: #fff1f1;
+  color: #dc2626;
+}
+
+@keyframes goalMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   GOAL DETAILS
+========================================= */
+
+.goal-card h3 {
+  margin: 0 0 17px;
+  color: #172033;
+  font-size: 15px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.goal-amounts {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 15px;
+}
+
+.goal-amounts strong {
+  color: #172033;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.goal-amounts span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   GOAL PROGRESS
+========================================= */
+
+.goal-card .progress-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f1f2f6;
+}
+
+.goal-card .progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.35s ease;
+}
+
+.goal-card .budget-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 13px;
+  font-size: 11px;
+}
+
+.goal-card .budget-foot span {
+  color: #9298a8;
+}
+
+.goal-card .budget-foot strong {
+  color: #20a38e;
+  font-weight: 700;
+  text-align: right;
+}
+
+.goal-card .budget-foot .goal-completed-text {
+  color: #16a36a;
+}
+
+
+/* =========================================
+   GOAL COMPLETION MESSAGE
+========================================= */
+
+.goal-success-message {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 13px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: #eaf8f0;
+  color: #16865e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+
+/* =========================================
+   ADD SAVINGS BUTTON
+========================================= */
+
+.panel-link {
+  width: 100%;
+  min-height: 41px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 19px;
+  padding: 10px;
+  border: 1px solid #e9e6ff;
+  border-radius: 9px;
+  background: #f8f7ff;
+  color: #746be5;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.panel-link:hover:not(:disabled) {
+  border-color: #c9c4ff;
+  background: #efedff;
+  color: #5047c8;
+}
+
+.panel-link:disabled {
+  color: #16a36a;
+  border-color: #d1fae5;
+  background: #f0fdf4;
+  cursor: default;
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.savings-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 250px;
+  margin-top: 20px;
+  padding: 35px 20px;
+  text-align: center;
+}
+
+.savings-empty > svg {
+  color: #635bdb;
+}
+
+.savings-empty h3 {
+  margin: 0;
+  color: #172033;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.savings-empty p {
+  margin: 0 0 6px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.savings-empty .primary-button {
+  margin-top: 5px;
+}
+
+
+/* =========================================
+   FEEDBACK
+========================================= */
+
+.savings-feedback {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding: 13px 16px;
+  border: 1px solid #d1fae5;
+  border-left: 4px solid #16a36a;
+  border-radius: 9px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.savings-feedback.error {
+  border-color: #fecaca;
+  border-left-color: #dc2626;
+  background: #fff1f2;
+  color: #dc2626;
+}
+
+
+/* =========================================
+   LOADING
+========================================= */
+
+.savings-state {
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid #edf0f5;
+  border-radius: 13px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.savings-state p {
+  margin: 0;
+}
+
+.savings-loader {
+  color: #635bdb;
+  animation: savingsSpin 1s linear infinite;
+}
+
+@keyframes savingsSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.savings-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 25px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.savings-error button {
+  padding: 8px 13px;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   MODAL BACKDROP
+========================================= */
+
+.savings-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  animation: savingsFadeIn 0.2s ease;
+}
+
+
+/* =========================================
+   CREATE / EDIT / CONTRIBUTION MODAL
+========================================= */
+
+.savings-form-modal {
+  width: 100%;
+  max-width: 455px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 27px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+  animation: savingsModalIn 0.25s ease;
+}
+
+.savings-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.savings-modal-header .eyebrow {
+  margin-bottom: 7px;
+}
+
+.savings-modal-header h2 {
+  margin: 0;
+  color: #172033;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.savings-modal-close {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.savings-modal-close:hover {
+  background: #e7e5ff;
+  color: #635bdb;
+}
+
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.savings-form-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.savings-form-label > input:not([type="color"]) {
+  width: 100%;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #334155;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.savings-form-label > input:focus {
+  border-color: #635bdb;
+  box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.09);
+}
+
+.savings-form-label > small {
+  color: #94a3b8;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   COLOR PICKER
+========================================= */
+
+.savings-color-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 5px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.savings-color-input-wrap input {
+  width: 42px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.savings-color-input-wrap span {
+  color: #64748b;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   CONTRIBUTION INFORMATION
+========================================= */
+
+.contribution-goal-info {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 20px;
+  padding: 15px;
+  border: 1px solid #e9e6ff;
+  border-radius: 10px;
+  background: #f8f7ff;
+}
+
+.contribution-goal-info > span {
+  color: #9298a8;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.contribution-goal-info > strong {
+  color: #252538;
+  font-size: 14px;
+}
+
+.contribution-goal-info > div {
+  color: #635bdb;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   FORM ERROR
+========================================= */
+
+.savings-form-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 11px;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #dc2626;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   MODAL ACTION BUTTONS
+========================================= */
+
+.savings-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 11px;
+  margin-top: 24px;
+}
+
+.savings-modal-actions button {
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.savings-cancel-button {
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+}
+
+.savings-cancel-button:hover {
+  background: #f8fafc;
+}
+
+.savings-modal-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   DELETE CONFIRMATION
+========================================= */
+
+.savings-delete-modal {
+  width: 100%;
+  max-width: 410px;
+  box-sizing: border-box;
+  padding: 27px;
+  border: 1px solid #edf0f5;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.18);
+  text-align: center;
+  animation: savingsModalIn 0.25s ease;
+}
+
+.savings-delete-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background: #fff0f0;
+  color: #dc5252;
+}
+
+.savings-delete-modal h2 {
+  margin: 0 0 10px;
+  color: #172033;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.savings-delete-modal p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.savings-delete-modal p strong {
+  color: #334155;
+}
+
+.savings-delete-modal .savings-modal-actions {
+  justify-content: center;
+}
+
+.savings-delete-confirm {
+  border: 1px solid #dc2626;
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.savings-delete-confirm:hover {
+  background: #b91c1c;
+}
+
+
+/* =========================================
+   MODAL ANIMATIONS
+========================================= */
+
+@keyframes savingsFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes savingsModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .goal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .savings-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .savings-page {
+    padding: 20px 15px;
+  }
+
+  .savings-page .page-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .savings-highlight {
+    padding: 21px 17px;
+    gap: 13px;
+  }
+
+  .savings-highlight-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .savings-highlight-content h2 {
+    font-size: 24px;
+  }
+
+  .savings-highlight-content h2 small {
+    font-size: 11px;
+  }
+
+  .goal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .savings-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .savings-modal-backdrop {
+    padding: 12px;
+  }
+
+  .savings-form-modal,
+  .savings-delete-modal {
+    padding: 22px 18px;
+  }
+
+  .savings-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .savings-modal-actions button {
+    width: 100%;
+  }
+}

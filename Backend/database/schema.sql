@@ -1,0 +1,61 @@
+CREATE DATABASE IF NOT EXISTS expensetrack_db
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE expensetrack_db;
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  type ENUM('income','expense','both') NOT NULL DEFAULT 'expense',
+  color VARCHAR(20) DEFAULT '#6c63ff',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_user_category (user_id, name, type),
+  CONSTRAINT fk_categories_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS transactions (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  category VARCHAR(100) NOT NULL,
+  transaction_date DATE NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  type ENUM('income','expense') NOT NULL,
+  method VARCHAR(40) DEFAULT 'UPI',
+  icon VARCHAR(80) DEFAULT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_transactions_user_date (user_id, transaction_date),
+  CONSTRAINT fk_transactions_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS budgets (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  month CHAR(7) NOT NULL,
+  color VARCHAR(20) DEFAULT '#6c63ff',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_user_budget (user_id, name, month),
+  CONSTRAINT fk_budgets_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS savings_goals (
+  id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  target_amount DECIMAL(12,2) NOT NULL,
+  saved_amount DECIMAL(12,2) NOT NULL DEFAULT 0,
+  target_date DATE NULL,
+  color VARCHAR(20) DEFAULT '#6c63ff',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_savings_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);

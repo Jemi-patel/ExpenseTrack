@@ -1,0 +1,75 @@
+
+/* EXPENSETRACK TOAST NOTIFICATION */
+
+.app-shell .toast {
+  position: fixed !important;
+  top: auto !important;
+  right: 25px !important;
+  bottom: 25px !important;
+  left: auto !important;
+
+  z-index: 99999;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: max-content;
+  max-width: calc(100vw - 40px);
+  min-height: 56px;
+  padding: 14px 20px;
+
+  background: #ffffff;
+  color: #26334a;
+
+  border: 1px solid #d1fae5;
+  border-left: 4px solid #16a36a;
+  border-radius: 12px;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.14);
+
+  animation: toastSlideIn 0.3s ease forwards;
+}
+
+.app-shell .toast::before {
+  content: "✓";
+
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #e8f8ef;
+  color: #16a36a;
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .app-shell .toast {
+    right: 12px !important;
+    bottom: 15px !important;
+    max-width: calc(100vw - 24px);
+  }
+}

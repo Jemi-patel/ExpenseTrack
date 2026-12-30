@@ -1,0 +1,127 @@
+
+/* Common page layout */
+.content-page {
+  min-height: calc(100vh - 150px);
+}
+
+.page-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.content-page .page-title-row {
+  margin-bottom: 24px;
+}
+
+.page-title-row h1 {
+  font: 800 25px Manrope, sans-serif;
+  letter-spacing: -0.9px;
+  margin: 7px 0 5px;
+  color: #27283d;
+}
+
+.page-title-row p {
+  font-size: 12px;
+  color: #9296a6;
+  margin: 0;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.15px;
+  font-weight: 700;
+  color: #9a9eae;
+}
+
+/* Common buttons */
+.primary-button,
+.secondary-button {
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.2s;
+}
+
+.primary-button {
+  border: 0;
+  background: #6c63ff;
+  color: white;
+  box-shadow: 0 4px 10px #6c63ff24;
+}
+
+.primary-button:hover {
+  background: #5b52e8;
+  transform: translateY(-1px);
+}
+
+.secondary-button {
+  background: white;
+  border: 1px solid #e9ebf1;
+  color: #686b7e;
+}
+
+.secondary-button:hover {
+  background: #f8f8fc;
+}
+
+/* Common panels */
+.panel {
+  background: white;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #30345a04;
+  padding: 19px;
+}
+
+/* Common empty state */
+.empty-state {
+  text-align: center;
+  padding: 35px;
+  color: #9b9eac;
+}
+
+/* Common toolbar */
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.table-toolbar h3 {
+  font: 700 13px Manrope, sans-serif;
+  margin: 0 0 5px;
+  color: #34354a;
+}
+
+.table-toolbar p {
+  font-size: 10px;
+  color: #a0a3b0;
+  margin: 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 760px) {
+  .page-title-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-title-row h1 {
+    font-size: 22px;
+  }
+}
+
